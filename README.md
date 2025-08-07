@@ -5,36 +5,7 @@ This document outlines the major features, bugs, and improvements implemented in
 
 ## 🔧 **Critical Fixes Implemented**
 
-### 1. **Database Schema Issues**
-**File**: `supabase/migrations/`
-**Severity**: Critical
-**Status**: ✅ Fixed
-
-#### Problem
-- Industry field was missing from the leads table
-- Session_id field was unnecessary for current flow
-- No unique constraint on email field
-
-#### Root Cause
-Initial migration didn't include industry column, and schema wasn't optimized for the current use case.
-
-#### Fix
-```sql
--- Added industry column
-ALTER TABLE public.leads 
-ADD COLUMN industry TEXT;
-
--- Email field already has UNIQUE constraint in initial migration
--- The email field was defined as: email TEXT NOT NULL UNIQUE
-```
-
-#### Impact
-- ✅ Industry data properly stored
-- ✅ No duplicate leads allowed
-- ✅ Cleaner database schema
----
-
-### 2. **Lead Storage Issues**
+### 1. **Lead Storage Issues**
 **File**: `src/components/LeadCaptureForm.tsx`
 **Severity**: Critical
 **Status**: ✅ Fixed
@@ -72,7 +43,7 @@ if (insertError) {
 
 ---
 
-### 3. **Email Function Multiple Executions**
+### 2. **Email Function Multiple Executions**
 **File**: `src/components/LeadCaptureForm.tsx`
 **Severity**: High
 **Status**: ✅ Fixed
@@ -109,7 +80,7 @@ try {
 
 ---
 
-### 4. **AI Email Content Formatting Issues**
+### 3. **AI Email Content Formatting Issues**
 **File**: `supabase/functions/send-confirmation/index.ts`
 **Severity**: Medium
 **Status**: ✅ Fixed
@@ -145,7 +116,7 @@ content = content
 
 ---
 
-### 5. **User Experience Improvements**
+### 4. **User Experience Improvements**
 **File**: `src/components/LeadCaptureForm.tsx`
 **Severity**: Medium
 **Status**: ✅ Fixed

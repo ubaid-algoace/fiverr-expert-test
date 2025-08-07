@@ -6,7 +6,6 @@ CREATE TABLE public.leads (
   name TEXT NOT NULL,
   email TEXT NOT NULL UNIQUE,
   submitted_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(),
-  industry TEXT,
   created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(),
   updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
